@@ -1,0 +1,13 @@
+{
+    "displayName": "BookManagement",
+    "appName": "bookmanagement",
+    "description": "Book Management library Application",
+    "lastModified": "2025-09-09T03:10:01.050Z",
+    "imgSourcePath": "appIcon-1757387383972.png",
+    "version": "1.0.0",
+    "appType": "apiOnly",
+    "templateName": "blank",
+    "createDate": "2025-09-09T03:09:43.968Z",
+    "analyticsId": "a65bb86c-e6fe-bbc4-a2b6-d54cffc92ffc",
+    "createdStudioVersion": "9.3.0"
+}

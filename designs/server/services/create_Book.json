@@ -1,0 +1,315 @@
+[
+    {
+        "id": "SSD_SERVICE_ID_sd_aiZUL1kmv9bgiPeg",
+        "type": "tab",
+        "createdDate": "2025-09-09T07:46:22.435Z",
+        "label": "create_Book",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "generateNext": true,
+        "serviceName": "create_Book",
+        "relativeParentPath": ""
+    },
+    {
+        "id": "sd_8uuHhW058cWU1EUo",
+        "type": "HttpIn",
+        "z": "SSD_SERVICE_ID_sd_aiZUL1kmv9bgiPeg",
+        "viewType": "server",
+        "nodeType": "start",
+        "name": "create Books",
+        "path": "/books",
+        "uploadpath": "",
+        "summary": "",
+        "description": "",
+        "method": "post",
+        "sequenceId": "",
+        "consumes": "",
+        "produces": "",
+        "filetype": "path",
+        "acceptFileUpload": false,
+        "useDataModel": false,
+        "dataModelIsArray": false,
+        "erd": "",
+        "erdName": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "responses": [],
+            "params": [],
+            "produces": [],
+            "consumes": []
+        },
+        "inputs": 0,
+        "outputs": 1,
+        "validateRequestUsingSwaggerDocs": false,
+        "category": "HTTP",
+        "x": 186,
+        "y": 420,
+        "wires": [
+            [
+                "sd_JStlnq86Yu2dgwTG"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "uploadpath": {
+                "type": "str",
+                "value": "",
+                "nullable": "true",
+                "nullableValue": "",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "create_Book",
+        "functionName": "sd_8uuHhW058cWU1EUo"
+    },
+    {
+        "id": "sd_JStlnq86Yu2dgwTG",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_aiZUL1kmv9bgiPeg",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "Book exist query",
+        "script": "console.log(\"Incoming body\",bh.input.body)\n\nconst bookDetails = bh.input.body.bookDetails;\n\nconst bookIsbn = bookDetails.isbn\n\nbh.input.findDocument = {isbn:bookIsbn};\nbh.input.insertDocument = bookDetails;",
+        "functionName": "bookExistQuery",
+        "category": "Function",
+        "x": 380,
+        "y": 420,
+        "wires": [
+            [
+                "sd_1nYnLStwfk2GWcqB"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "create_Book",
+        "generated": true
+    },
+    {
+        "id": "sd_1nYnLStwfk2GWcqB",
+        "type": "Mongodb",
+        "z": "SSD_SERVICE_ID_sd_aiZUL1kmv9bgiPeg",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "Book exist",
+        "databaseConfig": "sd_jJ0MDgEs3hWWESp8",
+        "collection": "\"books\"",
+        "options": "bh.option",
+        "resultMapping": "bh.input.existingDocument",
+        "operation": "find",
+        "argumentArray": [
+            "query",
+            "options"
+        ],
+        "aggregate": "",
+        "operations": "",
+        "query": "bh.input.findDocument",
+        "fieldOrSpec": "",
+        "filter": "",
+        "key": "",
+        "docId": "",
+        "indexName": "",
+        "replacement": "",
+        "update": "",
+        "xAxis": "",
+        "yAxis": "",
+        "indexes": "",
+        "docs": "",
+        "document": "",
+        "newName": "",
+        "doc": "",
+        "filePath": "",
+        "fileName": "",
+        "pipeline": "",
+        "functionName": "bookExist",
+        "category": "Storage",
+        "x": 565,
+        "y": 420,
+        "wires": [
+            [
+                "sd_Jkytw1OpGGDOWYsY"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "collection": {
+                "type": "str",
+                "value": "books",
+                "constant": false
+            },
+            "options": {
+                "type": "bh",
+                "value": "option",
+                "constant": false
+            },
+            "resultMapping": {
+                "type": "bh.input",
+                "value": "existingDocument",
+                "constant": false
+            },
+            "query": {
+                "type": "bh.input",
+                "value": "findDocument",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "create_Book",
+        "generated": true
+    },
+    {
+        "id": "sd_Jkytw1OpGGDOWYsY",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_aiZUL1kmv9bgiPeg",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "Already exist",
+        "script": "console.log(bh.input.existingDocument);\n\nif (bh.input.existingDocument) {\n    bh.input.bookAlreadyExist = true;\n} else {\n    bh.input.bookAlreadyExist = false;\n}\n",
+        "functionName": "alreadyExist",
+        "category": "Function",
+        "x": 723,
+        "y": 420,
+        "wires": [
+            [
+                "sd_Dry5RtWibHpU4WYJ"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "create_Book",
+        "generated": true
+    },
+    {
+        "id": "sd_Dry5RtWibHpU4WYJ",
+        "type": "Mongodb",
+        "z": "SSD_SERVICE_ID_sd_aiZUL1kmv9bgiPeg",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "insert Book",
+        "databaseConfig": "sd_jJ0MDgEs3hWWESp8",
+        "collection": "\"books\"",
+        "options": "bh.body.bookdetails",
+        "resultMapping": "bh.local.books",
+        "operation": "insertOne",
+        "argumentArray": [
+            "document",
+            "options"
+        ],
+        "aggregate": "",
+        "operations": "",
+        "query": "bh",
+        "fieldOrSpec": "",
+        "filter": "",
+        "key": "",
+        "docId": "",
+        "indexName": "",
+        "replacement": "",
+        "update": "",
+        "xAxis": "",
+        "yAxis": "",
+        "indexes": "",
+        "docs": "",
+        "document": "bh.option",
+        "newName": "",
+        "doc": "",
+        "filePath": "",
+        "fileName": "",
+        "pipeline": "",
+        "functionName": "insertBook",
+        "category": "Storage",
+        "x": 920,
+        "y": 420,
+        "wires": [
+            [
+                "sd_EJvKY4GSGDwD3SMg"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "collection": {
+                "type": "str",
+                "value": "books",
+                "constant": false
+            },
+            "options": {
+                "type": "bh",
+                "value": "body.bookdetails",
+                "constant": false
+            },
+            "resultMapping": {
+                "type": "bh.local",
+                "value": "books",
+                "constant": false
+            },
+            "query": {
+                "type": "bh",
+                "value": "",
+                "constant": false
+            },
+            "document": {
+                "type": "bh",
+                "value": "option",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "create_Book",
+        "generated": true
+    },
+    {
+        "id": "sd_EJvKY4GSGDwD3SMg",
+        "type": "HttpOut",
+        "z": "SSD_SERVICE_ID_sd_aiZUL1kmv9bgiPeg",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "Response",
+        "headers": {},
+        "responseBody": {
+            "type": "bh",
+            "value": "books",
+            "ssd_typedInputField": true
+        },
+        "httpcode": {
+            "type": "num",
+            "value": 200,
+            "ssd_typedInputField": true
+        },
+        "responseType": "obj",
+        "swaggerResponse": {},
+        "responseMapping": {
+            "status": 200,
+            "obj": "bh.books",
+            "send": "bh.books"
+        },
+        "dataModelIsArray": false,
+        "cookies": [],
+        "inputs": 1,
+        "outputs": 0,
+        "erd": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "headers": [],
+            "produces": [],
+            "responses": []
+        },
+        "cookiesList": {},
+        "switchStates": {
+            "headers": "Map",
+            "cookies": "Map"
+        },
+        "functionName": "response",
+        "category": "HTTP",
+        "x": 1105,
+        "y": 420,
+        "wires": [],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "create_Book",
+        "generated": true
+    }
+]

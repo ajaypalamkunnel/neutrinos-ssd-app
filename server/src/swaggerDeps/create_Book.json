@@ -1,0 +1,15 @@
+{
+    "/books": {
+        "post": {
+            "summary": "",
+            "description": "",
+            "consumes": [],
+            "produces": [],
+            "parameters": [],
+            "responses": {},
+            "tags": [
+                "create_Book"
+            ]
+        }
+    }
+}

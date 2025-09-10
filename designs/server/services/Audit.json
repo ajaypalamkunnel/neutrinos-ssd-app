@@ -1,0 +1,188 @@
+[
+    {
+        "id": "SSD_SERVICE_ID_sd_gOlSyG6zzjakUJ9e",
+        "type": "tab",
+        "createdDate": "2025-09-09T18:14:58.113Z",
+        "label": "Audit",
+        "disabled": false,
+        "info": "",
+        "functionSeq": 0,
+        "generateNext": true,
+        "serviceName": "Audit",
+        "relativeParentPath": ""
+    },
+    {
+        "id": "sd_q3AzlRKjHgyI4vre",
+        "type": "HttpIn",
+        "z": "SSD_SERVICE_ID_sd_gOlSyG6zzjakUJ9e",
+        "viewType": "server",
+        "nodeType": "start",
+        "name": "Get Audit",
+        "path": "/audit-log",
+        "uploadpath": "",
+        "summary": "get all books",
+        "description": "",
+        "method": "get",
+        "sequenceId": "",
+        "consumes": "",
+        "produces": "",
+        "filetype": "path",
+        "acceptFileUpload": false,
+        "useDataModel": false,
+        "dataModelIsArray": false,
+        "erd": "",
+        "erdName": "",
+        "entity": "",
+        "entityId": "",
+        "ref": "",
+        "editableListData": {
+            "responses": [],
+            "params": [],
+            "produces": [],
+            "consumes": []
+        },
+        "inputs": 0,
+        "outputs": 1,
+        "validateRequestUsingSwaggerDocs": false,
+        "category": "HTTP",
+        "x": 125,
+        "y": 280,
+        "wires": [
+            [
+                "sd_kXopkawcHOv2rStT"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "uploadpath": {
+                "type": "str",
+                "value": "",
+                "nullable": "true",
+                "nullableValue": "",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": true,
+        "serviceName": "Audit",
+        "functionName": "sd_q3AzlRKjHgyI4vre"
+    },
+    {
+        "id": "sd_kXopkawcHOv2rStT",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_gOlSyG6zzjakUJ9e",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "Script for Audit",
+        "script": "const auditLog = {\n    method:bh.input.operation,\n    timestamp:new Date(),\n    resourseId:bh.input=resourceId\n}\n\nbh.input.auditLog = auditLog",
+        "functionName": "scriptForAudit",
+        "category": "Function",
+        "x": 418,
+        "y": 280,
+        "wires": [
+            [
+                "sd_e50hjEywMWEs1OSS"
+            ]
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "Audit",
+        "generated": true
+    },
+    {
+        "id": "sd_e50hjEywMWEs1OSS",
+        "type": "Mongodb",
+        "z": "SSD_SERVICE_ID_sd_gOlSyG6zzjakUJ9e",
+        "viewType": "server",
+        "nodeType": "flow",
+        "name": "Audit logs Database",
+        "databaseConfig": "sd_jJ0MDgEs3hWWESp8",
+        "collection": "\"audits\"",
+        "options": "bh.input.auditLog",
+        "resultMapping": "bh.res",
+        "operation": "insertOne",
+        "argumentArray": [
+            "document",
+            "options"
+        ],
+        "aggregate": "",
+        "operations": "",
+        "query": "bh",
+        "fieldOrSpec": "",
+        "filter": "",
+        "key": "",
+        "docId": "",
+        "indexName": "",
+        "replacement": "",
+        "update": "",
+        "xAxis": "",
+        "yAxis": "",
+        "indexes": "",
+        "docs": "",
+        "document": "bh.option",
+        "newName": "",
+        "doc": "",
+        "filePath": "",
+        "fileName": "",
+        "pipeline": "",
+        "functionName": "auditLogsDatabase",
+        "category": "Storage",
+        "x": 665,
+        "y": 280,
+        "wires": [
+            [
+                "sd_bAbav56hndUUUcE5"
+            ]
+        ],
+        "__ssdTypeInputs__": {
+            "collection": {
+                "type": "str",
+                "value": "audits",
+                "constant": false
+            },
+            "options": {
+                "type": "bh.input",
+                "value": "auditLog",
+                "constant": false
+            },
+            "resultMapping": {
+                "type": "bh",
+                "value": "res",
+                "constant": false
+            },
+            "query": {
+                "type": "bh",
+                "value": "",
+                "constant": false
+            },
+            "document": {
+                "type": "bh",
+                "value": "option",
+                "constant": false
+            }
+        },
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "Audit",
+        "generated": true
+    },
+    {
+        "id": "sd_bAbav56hndUUUcE5",
+        "type": "Script",
+        "z": "SSD_SERVICE_ID_sd_gOlSyG6zzjakUJ9e",
+        "viewType": "common",
+        "nodeType": "flow",
+        "name": "",
+        "script": "",
+        "functionName": "sd_bAbav56hndUUUcE5",
+        "category": "Function",
+        "x": 840,
+        "y": 280,
+        "wires": [
+            []
+        ],
+        "__n_excludedFromValidation__": {},
+        "generateNext": false,
+        "serviceName": "Audit",
+        "generated": true
+    }
+]
